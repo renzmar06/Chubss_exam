@@ -19,6 +19,29 @@ Built for the *AI-Native PPM Tech Lead* take-home: depth over sprawl — five sh
 | OpenAPI contract | [`backend/openapi.yaml`](backend/openapi.yaml) (+ live at `/docs`) |
 | Web Component UI | [`frontend/`](frontend/) |
 | Sample demands | [`samples/`](samples/) |
+| UI screenshots | [`docs/screenshots/`](docs/screenshots/) |
+
+---
+
+## Screenshots
+
+### 1. Intake form (Web Component)
+
+Paste unstructured demand text, or load the complete / incomplete samples.
+
+![AI Demand Intake Plugin — intake form](docs/screenshots/01-intake-form.png)
+
+### 2. Triage & validation
+
+Explainable score, band (Fast-Track / Standard Review / Needs Enrichment), and Clarity readiness gate.
+
+![Triage score and validation status](docs/screenshots/02-triage-validation.png)
+
+### 3. Extraction & Clarity payload
+
+Field-level extraction with confidence, plus Clarity-shaped JSON ready to copy for hand-off.
+
+![Extraction table and Clarity JSON payload](docs/screenshots/03-extraction-clarity-payload.png)
 
 ---
 
