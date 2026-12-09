@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Demand Intake Plugin</title>
+    <link rel="stylesheet" href="/ui-assets/styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">Chubb APAC · Portfolio Office Prototype</p>
+      <h1>AI Demand Intake Plugin</h1>
+      <p class="lede">
+        Paste an unstructured demand. The plugin extracts portfolio metadata, validates
+        Clarity readiness, scores triage, and returns a Clarity-shaped payload.
+      </p>
+    </header>
+
+    <main>
+      <demand-intake-app api-base=""></demand-intake-app>
+    </main>
+
+    <footer class="page-footer">
+      <span>Local MVP · Web Component + FastAPI</span>
+      <a href="/docs" target="_blank" rel="noreferrer">OpenAPI docs</a>
+    </footer>
+
+    <script type="module" src="/ui-assets/demand-intake.js"></script>
+  </body>
+</html>

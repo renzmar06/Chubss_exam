@@ -1,0 +1,84 @@
+:root {
+  --ink: #132033;
+  --muted: #5b6b7c;
+  --line: #d7dee8;
+  --paper: #f7f9fc;
+  --card: #ffffff;
+  --accent: #0b5fff;
+  --accent-ink: #ffffff;
+  --good: #0f7b4c;
+  --warn: #9a6700;
+  --bad: #b42318;
+  --band-fast: #0f7b4c;
+  --band-standard: #0b5fff;
+  --band-enrich: #9a6700;
+  --shadow: 0 10px 30px rgba(19, 32, 51, 0.08);
+  --radius: 14px;
+  --font: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(11, 95, 255, 0.08), transparent 40%),
+    linear-gradient(180deg, #eef3fa 0%, var(--paper) 40%, #e8eef6 100%);
+  min-height: 100vh;
+}
+
+.page-header,
+.page-footer,
+main {
+  width: min(1100px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.page-header {
+  padding: 2.5rem 0 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 0.75rem 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-footer a {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .page-footer {
+    flex-direction: column;
+  }
+}

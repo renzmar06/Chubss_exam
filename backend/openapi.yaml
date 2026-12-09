@@ -1,0 +1,166 @@
+openapi: 3.1.0
+info:
+  title: Chubb APAC AI Demand Intake Plugin
+  version: 1.0.0
+  description: |
+    Contract for the AI Demand Intake Plugin backend.
+    Accepts natural-language demand text and returns extraction, validation,
+    triage scoring, and a Clarity-shaped JSON payload ready for hand-off.
+servers:
+  - url: http://127.0.0.1:8000
+    description: Local MVP
+paths:
+  /health:
+    get:
+      tags: [ops]
+      summary: Liveness check
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /api/v1/intake:
+    post:
+      tags: [intake]
+      summary: Process a natural-language demand request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntakeRequest"
+            examples:
+              complete:
+                summary: Complete APAC Claims demand
+                value:
+                  raw_text: >
+                    Demand title: APAC Claims Straight-Through Processing Accelerator
+                    The Claims business unit needs an initiative... Budget forecast is USD 450,000.
+                  requester_name: Aisha Rahman
+                  requester_email: aisha.rahman@example.com
+      responses:
+        "200":
+          description: Structured intake result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntakeResponse"
+        "422":
+          description: Validation error (blank raw_text or malformed body)
+components:
+  schemas:
+    IntakeRequest:
+      type: object
+      required: [raw_text]
+      properties:
+        raw_text:
+          type: string
+          minLength: 1
+        requester_name:
+          type: string
+          nullable: true
+        requester_email:
+          type: string
+          nullable: true
+        source_system:
+          type: string
+          default: intake-plugin
+    FieldExtraction:
+      type: object
+      properties:
+        value: {}
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        evidence:
+          type: string
+          nullable: true
+    ExtractionResult:
+      type: object
+      properties:
+        title: { $ref: "#/components/schemas/FieldExtraction" }
+        description: { $ref: "#/components/schemas/FieldExtraction" }
+        business_unit: { $ref: "#/components/schemas/FieldExtraction" }
+        strategic_objective: { $ref: "#/components/schemas/FieldExtraction" }
+        estimated_cost_usd: { $ref: "#/components/schemas/FieldExtraction" }
+        resource_roles: { $ref: "#/components/schemas/FieldExtraction" }
+        requested_start: { $ref: "#/components/schemas/FieldExtraction" }
+        benefit_summary: { $ref: "#/components/schemas/FieldExtraction" }
+        priority_hint: { $ref: "#/components/schemas/FieldExtraction" }
+    ValidationResult:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ready, incomplete]
+        missing_fields:
+          type: array
+          items: { type: string }
+        warnings:
+          type: array
+          items: { type: string }
+    TriageFactor:
+      type: object
+      properties:
+        factor: { type: string }
+        points: { type: integer }
+        detail: { type: string }
+    TriageResult:
+      type: object
+      properties:
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        band:
+          type: string
+          enum: [Fast-Track, Standard Review, Needs Enrichment]
+        rationale:
+          type: array
+          items: { $ref: "#/components/schemas/TriageFactor" }
+        recommended_next_step: { type: string }
+    ClarityPayload:
+      type: object
+      description: Clarity Idea/Demand-shaped hand-off payload
+      properties:
+        name: { type: string }
+        code: { type: string }
+        description: { type: string }
+        status: { type: string }
+        priority: { type: string }
+        category: { type: string }
+        type: { type: string }
+        requested_by: { type: string, nullable: true }
+        manager: { type: string, nullable: true }
+        business_unit: { type: string, nullable: true }
+        strategic_alignment: { type: string, nullable: true }
+        estimated_cost: { type: number, nullable: true }
+        currency_code: { type: string }
+        benefit: { type: string, nullable: true }
+        schedule_start: { type: string, format: date, nullable: true }
+        resource_roles:
+          type: array
+          items: { type: string }
+        triage_score: { type: integer }
+        triage_band: { type: string }
+        source: { type: string }
+        custom_attributes: { type: object }
+    IntakeResponse:
+      type: object
+      properties:
+        intake_id: { type: string, format: uuid }
+        processed_at: { type: string, format: date-time }
+        raw_text: { type: string }
+        extraction: { $ref: "#/components/schemas/ExtractionResult" }
+        validation: { $ref: "#/components/schemas/ValidationResult" }
+        triage: { $ref: "#/components/schemas/TriageResult" }
+        clarity_payload: { $ref: "#/components/schemas/ClarityPayload" }
+    HealthResponse:
+      type: object
+      properties:
+        status: { type: string }
+        service: { type: string }
+        version: { type: string }
